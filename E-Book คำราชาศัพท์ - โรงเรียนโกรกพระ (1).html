@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Book คำราชาศัพท์ | โรงเรียนโกรกพระ</title>
+    <meta name="description" content="สมุดเล่มเล็ก E-Book คำราชาศัพท์ รายวิชา ท33101 ภาษาไทยพื้นฐาน ภาคเรียนที่ 2 ปีการศึกษา 2569 นักเรียนชั้นมัธยมศึกษาปีที่ 6/1 โรงเรียนโกรกพระ">
+
+    <!-- Google Fonts: Kanit (หัวข้อและปุ่ม) & Sarabun (เนื้อหาอ่านง่าย) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-red': '#e52b2b',
+                        'deep-red': '#901818',
+                        'secondary-red': '#bb1c1c',
+                        'royal-gold': '#ffd600',
+                    },
+                    fontFamily: {
+                        'kanit': ['Kanit', 'sans-serif'],
+                        'sarabun': ['Sarabun', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ตั้งค่าฟอนต์พื้นฐานและการเลื่อนหน้าจอ */
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #901818;
+            color: #fffdf5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Kanit', sans-serif;
+        }
+
+        /* เลเยอร์พื้นหลังแยกชั้น: ภาพพื้นหลัง + Blur + Gradient ไล่สีจากเข้มด้านล่างขึ้นจางด้านบน */
+        .bg-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-image {
+            position: absolute;
+            inset: -20px; /* เผื่อขอบสำหรับ Blur เพื่อไม่ให้เกิดขอบขาว */
+            background-image: url('https://res.cloudinary.com/th2f28gs/image/upload/v1797484937/%E0%B9%84%E0%B8%9F%E0%B8%A5%E0%B9%8C%E0%B8%95%E0%B9%89%E0%B8%99%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9AEbook%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%94%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%84%E0%B8%B3%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%B2%E0%B8%A8%E0%B8%B1%E0%B8%9E%E0%B8%97%E0%B9%8C_20261217_122029_0000.png');
+            background-size: cover;
+            background-position: center top;
+            filter: blur(5px) brightness(0.95);
+            transform: scale(1.05);
+        }
+
+        .bg-gradient-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                to top,
+                rgba(144, 24, 24, 0.96) 0%,
+                rgba(187, 28, 28, 0.80) 35%,
+                rgba(229, 43, 43, 0.35) 70%,
+                rgba(255, 214, 0, 0.06) 100%
+            );
+            pointer-events: none;
+        }
+
+        /* รองรับมือถือ: ป้องกันปัญหา Fixed Background บนบาง Browser */
+        @media (max-width: 768px) {
+            .bg-image {
+                background-position: center center;
+            }
+        }
+
+        /* เอฟเฟกต์ Glassmorphism ระดับหรูหรา */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(144, 24, 24, 0.32) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 214, 0, 0.28);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(144, 24, 24, 0.38) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 214, 0, 0.22);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 214, 0, 0.65);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32), 0 0 20px rgba(255, 214, 0, 0.18);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(187, 28, 28, 0.45) 100%);
+        }
+
+        /* ข้อความไล่เฉดสีทอง */
+        .text-gold-gradient {
+            background: linear-gradient(180deg, #fff5b8 0%, #ffd600 50%, #e6b800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+        }
+
+        /* แอนิเมชันนุ่มนวล */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Spinner ระหว่างโหลด iframe */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loader-ring {
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(255, 214, 0, 0.2);
+            border-top-color: #ffd600;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+
+        /* รองรับ Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* จัดสไตล์ Fullscreen ของ Reader */
+        #readerContainer:fullscreen {
+            background: #2b0505;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 0;
+            border: none;
+        }
+        #readerContainer:fullscreen iframe {
+            height: calc(100vh - 70px) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-royal-gold selection:text-deep-red">
+
+    <!-- พื้นหลังแยกชั้น (Background Layers) -->
+    <div class="bg-wrapper" aria-hidden="true">
+        <div class="bg-image"></div>
+    </div>
+    <div class="bg-gradient-overlay" aria-hidden="true"></div>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 sm:space-y-10">
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: HERO                            -->
+        <!-- ========================================== -->
+        <header class="text-center animate-fade-in pt-2 sm:pt-4">
+            <!-- โลโก้โรงเรียน -->
+            <div class="inline-flex items-center justify-center p-2.5 sm:p-3 rounded-full bg-white/15 backdrop-blur-md border border-royal-gold/50 shadow-[0_12px_35px_rgba(0,0,0,0.35)] mb-6 animate-float">
+                <img 
+                    src="https://res.cloudinary.com/th2f28gs/image/upload/v1797249552/%E0%B9%84%E0%B8%9F%E0%B8%A5%E0%B9%8C%E0%B8%95%E0%B9%89%E0%B8%99%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9AEbook%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%94%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%84%E0%B8%B3%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%B2%E0%B8%A8%E0%B8%B1%E0%B8%9E%E0%B8%97%E0%B9%8C_20261214_185817_0000.png"
+                    alt="โลโก้โรงเรียนโกรกพระ"
+                    class="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 object-contain rounded-full drop-shadow-lg"
+                    onerror="this.onerror=null; this.src='https://placehold.co/200x200/901818/ffd600?text=Logo';"
+                >
+            </div>
+
+            <!-- ป้ายกำกับหมวดหมู่เล็ก ๆ -->
+            <div class="mb-3">
+                <span class="inline-block px-4 py-1 rounded-full bg-deep-red/60 border border-royal-gold/40 text-royal-gold text-xs sm:text-sm font-kanit tracking-wider shadow-sm backdrop-blur-sm">
+                    สื่อการเรียนรู้ดิจิทัล • โรงเรียนโกรกพระ
+                </span>
+            </div>
+
+            <!-- หัวข้อหลัก -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold font-kanit tracking-wide text-gold-gradient leading-tight mb-4">
+                E-Book คำราชาศัพท์
+            </h1>
+
+            <!-- คำอธิบาย -->
+            <div class="max-w-2xl mx-auto px-4">
+                <p class="text-base sm:text-lg md:text-xl text-white/95 font-sarabun leading-relaxed drop-shadow">
+                    สมุดเล่มเล็กเล่มนี้จัดเป็นส่วนหนึ่งของรายวิชา
+                </p>
+                <p class="text-lg sm:text-xl md:text-2xl text-royal-gold/95 font-kanit font-medium mt-1 drop-shadow">
+                    ท33101 ภาษาไทยพื้นฐาน ภาคเรียนที่ 2 ปีการศึกษา 2569
+                </p>
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: E-BOOK TOOLBAR                  -->
+        <!-- ========================================== -->
+        <section aria-label="แถบเครื่องมือควบคุม E-Book" class="animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="glass-panel rounded-3xl p-3 sm:p-4">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+                    
+                    <!-- กลุ่มปุ่มดาวน์โหลด -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full md:w-auto">
+                        <!-- 1. ปุ่มดาวน์โหลด E-Book (เปิด Heyzine) -->
+                        <a 
+                            href="https://heyzine.com/flip-book/0b658c90ec.html" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            aria-label="เปิดและดาวน์โหลด E-Book บน Heyzine ในแท็บใหม่"
+                            class="inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-royal-gold to-amber-400 text-deep-red font-kanit font-semibold text-sm sm:text-base shadow-[0_6px_20px_rgba(255,214,0,0.3)] hover:shadow-[0_8px_25px_rgba(255,214,0,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                            </svg>
+                            ดาวน์โหลด E-Book
+                        </a>
+
+                        <!-- 2. ปุ่มดาวน์โหลด PDF (เชื่อมต่อ Google Drive ต้นฉบับ) -->
+                        <a 
+                            href="https://drive.google.com/uc?export=download&id=1PHsB7nII3Y_gToeLkAjMpM70aQpP71hE"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="ดาวน์โหลดไฟล์ PDF ต้นฉบับ"
+                            class="inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 hover:border-royal-gold/60 text-white font-kanit font-medium text-sm sm:text-base backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+                        >
+                            <svg class="w-5 h-5 text-royal-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                            </svg>
+                            ดาวน์โหลด PDF
+                        </a>
+                    </div>
+
+                    <!-- กลุ่มคำแนะนำการควบคุม & ปุ่มเต็มหน้าจอ -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full md:w-auto">
+                        <!-- แจ้งให้ใช้ Zoom / เสียง ภายใน Heyzine ตามจริง -->
+                        <div class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-deep-red/50 border border-white/15 text-xs text-white/85 font-sarabun">
+                            <svg class="w-4 h-4 text-royal-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+                            </svg>
+                            <span>ใช้ปุ่ม <strong>Zoom (−/+)</strong> และ <strong>เสียง</strong> ภายในแถบ Heyzine</span>
+                        </div>
+
+                        <!-- 3. ปุ่มเต็มหน้าจอ (Fullscreen API) -->
+                        <button 
+                            type="button"
+                            id="fullscreenBtn"
+                            aria-label="ขยายพื้นที่อ่าน E-Book เต็มหน้าจอ"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-deep-red/60 hover:bg-deep-red/90 border border-royal-gold/40 hover:border-royal-gold text-royal-gold font-kanit font-medium text-sm sm:text-base transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+                        >
+                            <svg id="fsEnterIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
+                            </svg>
+                            <svg id="fsExitIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/>
+                            </svg>
+                            <span id="fsBtnText">เต็มหน้าจอ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 3: FLIPBOOK READER                 -->
+        <!-- ========================================== -->
+        <section aria-label="หน้าต่างอ่าน E-Book คำราชาศัพท์" class="animate-fade-in" style="animation-delay: 0.2s;">
+            <div id="readerContainer" class="glass-panel rounded-3xl p-2.5 sm:p-4 relative overflow-hidden">
+                
+                <!-- แถบออกจาก Fullscreen (แสดงเฉพาะตอนเต็มหน้าจอ) -->
+                <div id="fullscreenHeader" class="hidden justify-between items-center mb-3 px-2">
+                    <span class="font-kanit text-royal-gold font-medium text-sm sm:text-base">E-Book คำราชาศัพท์ • โรงเรียนโกรกพระ</span>
+                    <button 
+                        type="button" 
+                        id="exitFsHeaderBtn"
+                        class="px-4 py-1.5 rounded-xl bg-primary-red hover:bg-red-700 text-white text-sm font-kanit border border-royal-gold/40 transition"
+                    >
+                        ออกจากเต็มหน้าจอ (ESC)
+                    </button>
+                </div>
+
+                <!-- กรอบแสดงผล Heyzine Flipbook -->
+                <div class="relative w-full rounded-2xl overflow-hidden bg-black/30 border border-royal-gold/25 shadow-inner">
+                    
+                    <!-- Loading State -->
+                    <div id="iframeLoader" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-deep-red/90 backdrop-blur-md transition-opacity duration-500">
+                        <div class="loader-ring mb-4"></div>
+                        <p class="font-kanit text-royal-gold text-base sm:text-lg">กำลังโหลดหนังสือ E-Book คำราชาศัพท์...</p>
+                        <p class="font-sarabun text-white/75 text-xs sm:text-sm mt-1">กรุณารอสักครู่</p>
+                    </div>
+
+                    <!-- Error State Fallback -->
+                    <div id="iframeError" class="hidden absolute inset-0 z-20 flex-col items-center justify-center bg-deep-red/95 p-6 text-center">
+                        <svg class="w-12 h-12 text-royal-gold mb-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+                        </svg>
+                        <h3 class="font-kanit text-xl text-white mb-2">ไม่สามารถแสดงผลหนังสือภายในหน้านี้ได้</h3>
+                        <p class="font-sarabun text-white/80 text-sm max-w-md mb-5">คุณสามารถเปิดอ่านและพลิกหน้าหนังสือ E-Book บนเว็บไซต์ Heyzine ได้โดยตรงผ่านปุ่มด้านล่าง</p>
+                        <a 
+                            href="https://heyzine.com/flip-book/0b658c90ec.html" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="px-6 py-2.5 rounded-2xl bg-royal-gold text-deep-red font-kanit font-semibold shadow-lg hover:bg-amber-300 transition"
+                        >
+                            เปิด E-Book บน Heyzine
+                        </a>
+                    </div>
+
+                    <!-- Iframe Heyzine ต้นฉบับ -->
+                    <iframe 
+                        id="heyzineIframe"
+                        title="E-Book คำราชาศัพท์"
+                        allowfullscreen 
+                        allow="autoplay; fullscreen; clipboard-write" 
+                        scrolling="no" 
+                        class="w-full h-[380px] sm:h-[500px] md:h-[580px] lg:h-[640px] border-0 block"
+                        src="https://heyzine.com/flip-book/0b658c90ec.html"
+                    ></iframe>
+                </div>
+
+                <!-- คำแนะนำการใช้งานบนมือถือ -->
+                <p class="text-center text-white/75 text-xs sm:text-sm font-sarabun mt-3 sm:hidden">
+                    💡 แนะนำ: หมุนหน้าจอเป็นแนวนอนหรือกด “เต็มหน้าจอ” เพื่อการอ่านที่ชัดเจนยิ่งขึ้น
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 4: MEMBER SECTION                  -->
+        <!-- ========================================== -->
+        <section id="members" aria-labelledby="members-heading" class="pt-4 sm:pt-6 animate-fade-in" style="animation-delay: 0.3s;">
+            <div class="text-center mb-6 sm:mb-8">
+                <h2 id="members-heading" class="text-2xl sm:text-3xl md:text-4xl font-bold font-kanit text-gold-gradient">
+                    รายชื่อสมาชิก
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-transparent via-royal-gold to-transparent mx-auto mt-2.5 rounded-full"></div>
+                <p class="text-white/90 font-kanit text-sm sm:text-base mt-2 tracking-wide">
+                    ระดับชั้นมัธยมศึกษาปีที่ 6/1
+                </p>
+            </div>
+
+            <!-- Grid การ์ดสมาชิก 8 คน -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                
+                <!-- สมาชิก 1 -->
+                <article class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-gold to-amber-500 text-deep-red font-kanit font-bold text-lg flex items-center justify-center shrink-0 shadow-md">
+                        1
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-kanit font-medium text-white text-base sm:text-[1.05rem] truncate">นายจักรพงศ์ วรรณละเอียด</h3>
+                        <p class="font-sarabun text-royal-gold/90 text-xs sm:text-sm mt-0.5">เลขที่ 1</p>
+                    </div>
+                </article>
+
+                <!-- สมาชิก 2 -->
+                <article class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-gold to-amber-500 text-deep-red font-kanit font-bold text-lg flex items-center justify-center shrink-0 shadow-md">
+                        2
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-kanit font-medium text-white text-base sm:text-[1.05rem] truncate">นายธวัชชัย ดีพร้อม</h3>
+                        <p class="font-sarabun text-royal-gold/90 text-xs sm:text-sm mt-0.5">เลขที่ 6</p>
+                    </div>
+                </article>
+
+                <!-- สมาชิก 3 -->
+                <article class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-gold to-amber-500 text-deep-red font-kanit font-bold text-lg flex items-center justify-center shrink-0 shadow-md">
+                        3
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-kanit font-medium text-white text-base sm:text-[1.05rem] truncate">นายนันทกร มาตรี</h3>
+                        <p class="font-sarabun text-royal-gold/90 text-xs sm:text-sm mt-0.5">เลขที่ 8</p>
+                    </div>
+                </article>
+
+                <!-- สมาชิก 4 -->
+                <article class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-gold to-amber-500 text-deep-red font-kanit font-bold text-lg flex items-center justify-center shrink-0 shadow-md">
+                        4
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-kanit font-medium text-white text-base sm:text-[1.05rem] truncate">นายปฐมภูมิ อึ่งทอง</h3>
+                        <p class="font-sarabun text-royal-gold/90 text-xs sm:text-sm mt-0.5">เลขที่ 9</p>
+                    </div>
+                </article>
+
+                <!-- สมาชิก 5 -->
+                <article class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-gold to-amber-500 text-deep-red font-kanit font-bold text-lg flex items-center justify-center shrink-0 shadow-md">
+                        5
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-kanit font-medium text-white text-base sm:text-[1.05rem] truncate">นางสาวกนกขวัญ รอดนิล</h3>
+                        <p class="font-sarabun text-royal-gold/90 text-xs sm:text-sm mt-0.5">เลขที่ 17</p>
+                    </div>
+                </article>
+
+                <!-- สมาชิก 6 -->
+                <article class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-gold to-amber-500 text-deep-red font-kanit font-bold text-lg flex items-center justify-center shrink-0 shadow-md">
+                        6
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-kanit font-medium text-white text-base sm:text-[1.05rem] truncate">นางสาวสุมาลี โค่นแก้ว</h3>
+                        <p class="font-sarabun text-royal-gold/90 text-xs sm:text-sm mt-0.5">เลขที่ 19</p>
+                    </div>
+                </article>
+
+                <!-- สมาชิก 7 -->
+                <article class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-gold to-amber-500 text-deep-red font-kanit font-bold text-lg flex items-center justify-center shrink-0 shadow-md">
+                        7
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-kanit font-medium text-white text-base sm:text-[1.05rem] truncate">นางสาวพิชญ์สิณี ใสยวง</h3>
+                        <p class="font-sarabun text-royal-gold/90 text-xs sm:text-sm mt-0.5">เลขที่ 20</p>
+                    </div>
+                </article>
+
+                <!-- สมาชิก 8 -->
+                <article class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-gold to-amber-500 text-deep-red font-kanit font-bold text-lg flex items-center justify-center shrink-0 shadow-md">
+                        8
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-kanit font-medium text-white text-base sm:text-[1.05rem] truncate">นางสาวปพิชญา พาสุทธิ์</h3>
+                        <p class="font-sarabun text-royal-gold/90 text-xs sm:text-sm mt-0.5">เลขที่ 23</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 5: TEACHER SECTION                 -->
+        <!-- ========================================== -->
+        <section id="teacher" aria-labelledby="teacher-heading" class="pt-4 sm:pt-6 animate-fade-in" style="animation-delay: 0.4s;">
+            <div class="max-w-md mx-auto">
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-deep-red/60 border border-royal-gold/40 flex items-center justify-center mb-4 shadow-md">
+                        <svg class="w-7 h-7 text-royal-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+                        </svg>
+                    </div>
+                    <h2 id="teacher-heading" class="font-kanit text-royal-gold text-sm sm:text-base tracking-widest uppercase mb-1">
+                        เสนอ
+                    </h2>
+                    <p class="font-kanit text-xl sm:text-2xl font-semibold text-white drop-shadow">
+                        คุณครูชฎาพร กันหะ
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- SECTION 6: FOOTER                          -->
+    <!-- ========================================== -->
+    <footer class="w-full py-6 mt-8 border-t border-royal-gold/20 bg-deep-red/50 backdrop-blur-md">
+        <p class="text-center font-kanit text-white/90 text-sm sm:text-base tracking-wide px-4">
+            โรงเรียนโกรกพระ สพม.นครสวรรค์
+        </p>
+    </footer>
+
+    <!-- Modal แจ้งเตือนแบบกำหนดเอง (แทนการใช้ alert) -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-royal-gold/50">
+            <div class="w-12 h-12 mx-auto rounded-full bg-royal-gold/20 text-royal-gold flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h3 id="modalTitle" class="font-kanit text-xl font-semibold text-royal-gold mb-2">แจ้งเตือน</h3>
+            <p id="modalMessage" class="font-sarabun text-white/90 text-sm sm:text-base leading-relaxed mb-6"></p>
+            <button 
+                type="button" 
+                id="closeModalBtn"
+                class="px-6 py-2 rounded-2xl bg-royal-gold text-deep-red font-kanit font-semibold hover:bg-amber-300 transition shadow-md"
+            >
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันแสดง Modal แจ้งเตือน
+        const customModal = document.getElementById('customModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function showModal(title, message) {
+            modalTitle.textContent = title;
+            modalMessage.innerHTML = message;
+            customModal.classList.remove('hidden');
+            customModal.classList.add('flex');
+        }
+
+        function hideModal() {
+            customModal.classList.add('hidden');
+            customModal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', hideModal);
+        customModal.addEventListener('click', (e) => {
+            if (e.target === customModal) hideModal();
+        });
+
+        // จัดการ Loading State ของ Heyzine Iframe
+        const iframe = document.getElementById('heyzineIframe');
+        const loader = document.getElementById('iframeLoader');
+        const errorBox = document.getElementById('iframeError');
+        let iframeLoaded = false;
+
+        iframe.addEventListener('load', () => {
+            iframeLoaded = true;
+            loader.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 500);
+        });
+
+        // หากโหลดนานเกิน 12 วินาที ให้แสดง Error Fallback เพื่อให้เปิดลิงก์ตรงได้
+        setTimeout(() => {
+            if (!iframeLoaded) {
+                loader.classList.add('hidden');
+                errorBox.classList.remove('hidden');
+                errorBox.classList.add('flex');
+            }
+        }, 12000);
+
+        // จัดการปุ่มเต็มหน้าจอ (Fullscreen API)
+        const readerContainer = document.getElementById('readerContainer');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const exitFsHeaderBtn = document.getElementById('exitFsHeaderBtn');
+        const fullscreenHeader = document.getElementById('fullscreenHeader');
+        const fsEnterIcon = document.getElementById('fsEnterIcon');
+        const fsExitIcon = document.getElementById('fsExitIcon');
+        const fsBtnText = document.getElementById('fsBtnText');
+
+        function updateFullscreenUI() {
+            const isFs = !!document.fullscreenElement;
+            if (isFs) {
+                fullscreenHeader.classList.remove('hidden');
+                fullscreenHeader.classList.add('flex');
+                fsEnterIcon.classList.add('hidden');
+                fsExitIcon.classList.remove('hidden');
+                fsBtnText.textContent = 'ออกจากเต็มหน้าจอ';
+            } else {
+                fullscreenHeader.classList.add('hidden');
+                fullscreenHeader.classList.remove('flex');
+                fsEnterIcon.classList.remove('hidden');
+                fsExitIcon.classList.add('hidden');
+                fsBtnText.textContent = 'เต็มหน้าจอ';
+            }
+        }
+
+        async function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    if (readerContainer.requestFullscreen) {
+                        await readerContainer.requestFullscreen();
+                    } else if (readerContainer.webkitRequestFullscreen) {
+                        await readerContainer.webkitRequestFullscreen();
+                    } else {
+                        showModal(
+                            'ไม่รองรับเต็มหน้าจอ',
+                            'เบราว์เซอร์ของคุณไม่รองรับการขยายเต็มหน้าจออัตโนมัติ กรุณากดปุ่มเต็มหน้าจอภายในแถบเครื่องมือของ Heyzine แทนครับ'
+                        );
+                    }
+                } else {
+                    if (document.exitFullscreen) {
+                        await document.exitFullscreen();
+                    }
+                }
+            } catch (err) {
+                showModal(
+                    'ไม่สามารถขยายเต็มหน้าจอได้',
+                    'กรุณากดปุ่มเต็มหน้าจอภายในกรอบหนังสือ Heyzine เพื่อประสบการณ์การอ่านที่ดีที่สุดครับ'
+                );
+            }
+        }
+
+        fullscreenBtn.addEventListener('click', toggleFullscreen);
+        exitFsHeaderBtn.addEventListener('click', toggleFullscreen);
+        document.addEventListener('fullscreenchange', updateFullscreenUI);
+
+        // ปุ่มดาวน์โหลด PDF เชื่อมต่อกับ Google Drive โดยตรงแล้ว
+        // ลิงก์ต้นฉบับ: https://drive.google.com/file/d/1PHsB7nII3Y_gToeLkAjMpM70aQpP71hE/view?usp=drivesdk
+    </script>
+</body>
+</html>
